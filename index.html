@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will you be my mahila mitra?</title>
+<style>
+  body{
+    background:#fff5f7;
+    font-family: Arial, sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    text-align:center;
+    color:#333;
+  }
+  .card{
+    background:#ffffff;
+    padding:22px;
+    border-radius:22px;
+    max-width:320px;
+    box-shadow:0 12px 28px rgba(0,0,0,0.12);
+    position:relative;
+  }
+  h2{ margin:10px 0 18px; }
+  .btns{ margin-top:10px; }
+  button{
+    padding:10px 22px;
+    border:none;
+    border-radius:24px;
+    font-size:16px;
+    cursor:pointer;
+    margin:6px;
+  }
+  .yes{
+    background:#ffb6c1;
+    transition: transform .25s ease, padding .25s ease, font-size .25s ease;
+  }
+  .no{
+    background:#e0e0e0;
+    position:relative;
+    transition:left .25s ease, top .25s ease;
+  }
+  .final{
+    font-size:15px;
+    line-height:1.4;
+  }
+</style>
+</head>
+
+<body>
+  <div class="card">
+    <h2 id="title">Will you be my <b>mahila mitra</b>?</h2>
+    <div id="content">
+      <div class="btns">
+        <button class="yes" id="yesBtn" onclick="yes()">Yes</button>
+        <button class="no" id="noBtn" onclick="no()">No</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+let noCount = 0;
+let yesScale = 1;
+
+const politeRequests = [
+  "Koi pressure nahi 🙂 bas dosti hi to hai.",
+  "Ek baar soch lo na, politely pooch raha hoon 🌸",
+  "Sirf friends — simple & safe 🧸",
+  "Promise, respect hamesha rahegi 🤝",
+  "Last polite request 😇"
+];
+
+function no(){
+  // Change text politely
+  const t = politeRequests[noCount % politeRequests.length];
+  document.getElementById("title").innerHTML = t;
+
+  // Move NO button a little
+  const nb = document.getElementById("noBtn");
+  nb.style.left = (Math.random()*40 - 20) + "px";
+  nb.style.top  = (Math.random()*40 - 20) + "px";
+
+  // Grow YES button slightly
+  const yb = document.getElementById("yesBtn");
+  yesScale += 0.08;
+  yb.style.transform = `scale(${yesScale})`;
+  yb.style.fontSize = (16 + noCount) + "px";
+
+  noCount++;
+}
+
+function yes(){
+  // Final happy screen
+  document.getElementById("content").innerHTML = `
+    <div class="final">
+      <h3>Yeah! 😊</h3>
+      <p><b>Now I'm your janamitra</b> 🤝<br>
+      <b>and you are my mahila mitra</b> 💖</p>
+      <p>🧸❤️🧸<br>Happy teddies gale mil rahe hain</p>
+      <p style="margin-top:10px;">
+        <i>"Valentine ho ya normal din,<br>
+        tumhari smile dono ko special bana deti hai."</i> 🌸
+      </p>
+    </div>
+  `;
+}
+</script>
+</body>
+</html>
